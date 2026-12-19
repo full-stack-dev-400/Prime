@@ -68,7 +68,7 @@ export default function Footer() {
           <div className={styles.brand}>
             <div className={styles.logoWrap}>
               <Image
-                src="/images/JKVPrimelogo.png"
+                src="/images/JKV_ Prime Global Partner.webp"
                 alt="JKV Prime — The Prime Partner for Global Brokers"
                 width={260}
                 height={98}

@@ -23,7 +23,6 @@
   border-bottom: 1px solid rgba(244, 250, 247, 0.12);
 
   font-family: inherit;
-
   transform: translateY(0);
 
   transition:
@@ -64,11 +63,11 @@
   align-items: center;
   justify-content: space-between;
 
-  gap: 22px;
+  gap: 24px;
 
-  width: min(1440px, calc(100% - clamp(32px, 5vw, 96px)));
+  width: 90%;
+  height: 96px;
 
-  height: 80px;
   margin-inline: auto;
 }
 
@@ -82,6 +81,8 @@
 
   flex-shrink: 0;
 
+  padding-block: 10px;
+
   text-decoration: none;
 
   position: relative;
@@ -90,9 +91,13 @@
 
 .logo {
   display: block;
-  width: 140px;
+
+  width: 180px;
   max-width: 100%;
+  max-height: 76px;
+
   height: auto;
+
   object-fit: contain;
 }
 
@@ -113,7 +118,7 @@
 
   flex: 1;
 
-  gap: clamp(12px, 1.25vw, 22px);
+  gap: clamp(16px, 1.8vw, 32px);
 
   min-width: 0;
 
@@ -140,7 +145,7 @@
 
   color: rgba(244, 250, 247, 0.88);
 
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
 
@@ -187,6 +192,7 @@
 .desktopAction {
   display: flex;
   align-items: center;
+
   flex-shrink: 0;
 }
 
@@ -197,9 +203,8 @@
 
   gap: 12px;
 
-  min-height: 45px;
-
-  padding: 12px 18px;
+  min-height: 48px;
+  padding: 12px 22px;
 
   border: 1px solid var(--emerald);
   border-radius: 999px;
@@ -207,7 +212,7 @@
   background: var(--emerald);
   color: var(--white);
 
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 750;
   line-height: 1.2;
 
@@ -232,6 +237,7 @@
 
 .contactButton svg {
   display: block;
+
   width: 17px;
   height: 17px;
 
@@ -288,6 +294,7 @@
 
 .menuToggle svg {
   display: block;
+
   width: 24px;
   height: 24px;
 }
@@ -338,7 +345,7 @@
   color: var(--text-light);
   text-decoration: none;
 
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 
   border-radius: 8px;
@@ -380,18 +387,111 @@
 
 .mobileAction .contactButton {
   width: 100%;
+
   justify-content: space-between;
+
   min-height: 52px;
   padding-inline: 20px;
 }
 
 /* ==========================================
-   RESPONSIVE MENU BREAKPOINT
+   SMALLER DESKTOP SCREENS
    ========================================== */
 
-@media (max-width: 1349px) {
+@media (min-width: 769px) and (max-width: 1200px) {
   .nav {
-    height: 72px;
+    width: 94%;
+    height: 88px;
+
+    gap: 16px;
+  }
+
+  .logo {
+    width: 155px;
+    max-height: 68px;
+  }
+
+  .desktopLinks {
+    gap: clamp(8px, 1.1vw, 16px);
+  }
+
+  .navLink {
+    font-size: clamp(11px, 1.25vw, 15px);
+  }
+
+  .contactButton {
+    min-height: 42px;
+
+    padding: 10px 14px;
+
+    font-size: 12px;
+
+    gap: 8px;
+  }
+}
+
+/* ==========================================
+   TABLET — KEEP DESKTOP MENU VISIBLE
+   ========================================== */
+
+@media (min-width: 769px) and (max-width: 950px) {
+  .nav {
+    width: calc(100% - 32px);
+    height: 80px;
+
+    gap: 10px;
+  }
+
+  .logo {
+    width: 115px;
+    max-height: 60px;
+  }
+
+  .desktopLinks {
+    gap: 8px;
+  }
+
+  .navLink {
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .contactButton {
+    min-height: 38px;
+
+    font-size: 11px;
+    padding: 9px 12px;
+
+    gap: 5px;
+  }
+
+  .contactButton svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* ==========================================
+   MOBILE MENU BREAKPOINT — 768px
+   ========================================== */
+
+@media (max-width: 768px) {
+  .nav {
+    width: calc(100% - 32px);
+    height: 76px;
+
+    gap: 16px;
+  }
+
+  .logoLink {
+    padding-block: 10px;
+  }
+
+  .logo {
+    width: 150px;
+    max-height: 56px;
+
+    height: auto;
   }
 
   .desktopLinks,
@@ -402,42 +502,25 @@
   .menuToggle {
     display: inline-flex;
     margin-left: auto;
+
+    flex-shrink: 0;
   }
 
   .mobileMenu {
     display: block;
 
-    max-height: calc(100dvh - 72px);
+    max-height: calc(100dvh - 76px);
 
     overflow-y: auto;
     overscroll-behavior: contain;
 
-    padding: 0 max(16px, calc((100% - 1100px) / 2));
-  }
-}
-
-/* ==========================================
-   TABLET
-   ========================================== */
-
-@media (max-width: 760px) {
-  .nav {
-    width: calc(100% - 32px);
-    height: 68px;
-  }
-
-  .logo {
-    height: 30px;
-  }
-
-  .mobileMenu {
-    max-height: calc(100dvh - 68px);
     padding-inline: 16px;
   }
 
   .mobileLink {
     min-height: 50px;
-    font-size: 14px;
+
+    font-size: 16px;
   }
 }
 
@@ -447,20 +530,29 @@
 
 @media (max-width: 420px) {
   .nav {
-    height: 64px;
+    height: 70px;
   }
 
   .logo {
-    height: 28px;
+    width: 135px;
+    max-height: 50px;
+
+    height: auto;
   }
 
   .mobileMenu {
-    max-height: calc(100dvh - 64px);
+    max-height: calc(100dvh - 70px);
   }
 
   .mobileLink {
     min-height: 48px;
+
     padding: 10px 8px;
+  }
+
+  .menuToggle {
+    width: 42px;
+    height: 42px;
   }
 }
 
@@ -474,7 +566,6 @@
   .header *::before,
   .header *::after {
     transition: none !important;
-    animation: none !important;
   }
 
   .contactButton:hover,

@@ -4,9 +4,9 @@ import { useEffect, useState, type SyntheticEvent } from "react";
 import styles from "./hero.module.css";
 
 const HERO_MEDIA = {
-  webm: "/JKV-Primevideo.webm",
-  mp4: "/JKV-Primevideo.mp4",
-  poster: "/JKV-Primevideo.webp",
+  webm: "/JKV-Primevideo_hero.webm",
+  mp4: "/JKV-Primevideo_hero.mp4",
+  poster: "/JKV-Primevideo_hero.webp",
 } as const;
 
 type VideoFormat = "webm" | "mp4";

@@ -7,7 +7,6 @@ import Image from "next/image";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
-  { href: "/", label: "Home" },
   { href: "#solutions", label: "Solutions" },
   { href: "#infrastructure", label: "Infrastructure" },
 
@@ -16,7 +15,6 @@ const LINKS = [
   { href: "#risk", label: "Risk tools" },
   { href: "#packages", label: "Packages" },
   { href: "#about", label: "About us" },
-  { href: "#faq", label: "FAQ" },
 ] as const;
 
 function MenuIcon({ open }: { open: boolean }) {
@@ -129,7 +127,7 @@ export default function Navbar() {
 
   // Close the menu when the viewport becomes desktop-sized.
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1350px)");
+    const media = window.matchMedia("(min-width: 769px)");
 
     const handleChange = () => {
       if (media.matches) {
@@ -183,7 +181,7 @@ export default function Navbar() {
           onClick={closeMenu}
         >
           <Image
-            src="/images/JKVPrimelogo.png"
+            src="/images/JKV_ Prime Global Partner.webp"
             alt="JKV Prime — The Prime Partner for Global Brokers"
             width={240}
             height={90}
